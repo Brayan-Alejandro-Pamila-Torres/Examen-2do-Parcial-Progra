@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Plataforma de Certificación</title>
+  <link rel="stylesheet" href="CSS/styles.css">
+</head>
+<body>
+
+  <main>
+    <h1>Plataforma de Certificaciones Pamilón</h1>
+    <p class="autor">Valida tus conocimientos con nosotros</p>
+
+    <section id="certificacionesGrid" class="certificaciones-grid">
+      
+      <article class="cert-card">
+        <h3>Certified Java Developer</h3>
+        <p>Valida tus habilidades fundamentales y avanzadas en el lenguaje Java y la plataforma JVM.</p>
+        <button id="btnIniciarJava">Obtener Certificación</button>
+      </article>
+
+      <article class="cert-card">
+        <h3>Certified Python Developer</h3>
+        <p>Demuestra tu maestría en Python, desde scripting básico hasta análisis de datos y desarrollo web.</p>
+        <button class="btn-disabled" disabled>Próximamente</button>
+      </article>
+
+      <article class="cert-card">
+        <h3>Certified C# Developer</h3>
+        <p>Conviértete en un experto certificado en el ecosistema .NET y el desarrollo de aplicaciones con C#.</p>
+        <button class="btn-disabled" disabled>Próximamente</button>
+      </article>
+
+      <article class="cert-card">
+        <h3>Certified Web Foundations</h3>
+        <p>Certifica tu conocimiento en las tecnologías base de la web: HTML, CSS y JavaScript ES6+.</p>
+        <button class="btn-disabled" disabled>Próximamente</button>
+      </article>
+
+    </section>
+
+    <form id="quizForm" style="display:none;">
+      <div id="listaPreguntas"></div>
+      <button type="submit">Enviar respuestas</button>
+    </form>
+
+    <div id="resultado"></div>
+
+  </main>
+  <footer>
+      <p>© 2025 Plataforma de Certificaciones Tech. Todos los derechos reservados.</p>
+      <p>Examen 2do Parcial de programación de sistemas web</p>
+      
+    </footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+/* ==============================================
+   NUEVA HOJA DE ESTILOS - styles.css
+   ============================================== */
+
+/* --- 1. Configuración Global y Colores --- */
+:root {
+  --color-primario: #0056b3;      /* Un azul profesional */
+  --color-primario-hover: #004494; /* Azul más oscuro */
+  --color-fondo: #f4f6f9;         /* Gris muy claro para el fondo */
+  --color-tarjeta: #ffffff;       /* Blanco puro para las tarjetas */
+  --color-texto: #333333;        /* Gris oscuro, más suave que negro */
+  --color-titulos: #1a2b4c;       /* Azul marino para títulos */
+  --color-deshabilitado: #c0c0c0; /* Gris para botones inactivos */
+  --sombra-suave: 0 4px 15px rgba(0, 0, 0, 0.05);
+  --sombra-hover: 0 8px 20px rgba(0, 0, 0, 0.08);
+  --radio-borde: 8px; /* Bordes redondeados consistentes */
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 2.5rem 1rem;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+main {
+  /* Más ancho para que la cuadrícula se vea mejor */
+  max-width: 960px;
+  width: 100%;
+  padding-bottom: 100px;
+}
+
+/* --- 2. Encabezado y Títulos --- */
+h1 {
+  color: var(--color-titulos);
+  text-align: center;
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.autor {
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: #555;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 2.5rem;
+}
+
+/* Títulos h2 (para Resultados) y h3 (para Tarjetas) */
+h2 {
+  text-align: center;
+  color: var(--color-titulos);
+  font-size: 2.2rem;
+  margin-top: 2.5rem;
+}
+
+h3 {
+  color: var(--color-primario);
+  font-size: 1.4rem;
+  margin-top: 0;
+}
+
+/* --- 3. Botones --- */
+button {
+  margin-top: 1rem;
+  padding: 14px 20px;
+  cursor: pointer;
+  background-color: var(--color-primario);
+  color: white;
+  border: none;
+  border-radius: var(--radio-borde);
+  font-size: 1rem;
+  font-weight: 600; /* Un poco menos grueso que 'bold' */
+  width: 100%;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--sombra-suave);
+}
+
+button:hover {
+  background-color: var(--color-primario-hover);
+  box-shadow: var(--sombra-hover);
+  transform: translateY(-2px);
+}
+
+/* Botones deshabilitados (Próximamente) */
+.btn-disabled {
+  background-color: var(--color-deshabilitado);
+  color: #777;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-disabled:hover {
+  background-color: var(--color-deshabilitado);
+  box-shadow: none;
+  transform: none;
+}
+
+/* --- 4. Cuadrícula de Certificaciones --- */
+.certificaciones-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin: 2.5rem 0;
+}
+
+.cert-card {
+  background-color: var(--color-tarjeta);
+  border-radius: var(--radio-borde);
+  padding: 1.5rem 2rem;
+  box-shadow: var(--sombra-suave);
+  border: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-hover);
+}
+
+.cert-card p {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.5;
+  flex-grow: 1; /* Empuja el botón hacia abajo */
+}
+
+/* --- 5. Estilos del Cuestionario y Resultados --- */
+
+/* La clase .card se usa para preguntas y resultados */
+.card {
+  background-color: var(--color-tarjeta);
+  border: 1px solid #e0e0e0;
+  padding: 1.5rem 2rem;
+  border-radius: var(--radio-borde);
+  margin-bottom: 1.5rem;
+  box-shadow: var(--sombra-suave);
+}
+
+.card p {
+  margin-top: 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* Estilo de las opciones (radio buttons) */
+label {
+  display: block;
+  margin-bottom: 0.75rem;
+  cursor: pointer;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: var(--radio-borde);
+  transition: all 0.2s ease-in-out;
+}
+
+label:hover {
+  background-color: #f9f9f9;
+  border-color: var(--color-primario);
+}
+
+/* Opción seleccionada */
+label:has(input[type="radio"]:checked) {
+  background-color: #e7f0ff; /* Azul muy claro */
+  border-color: var(--color-primario);
+  color: var(--color-primario-hover);
+  font-weight: 500;
+}
+
+input[type="radio"] {
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+/* Texto de "Correcto" / "Incorrecto" */
+.ok {
+  color: #4CAF50; /* Verde */
+}
+
+.bad {
+  color: #F44336; /* Rojo */
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  padding: 1.2rem 0;
+  border-top: 1px solid #e0e0e0;
+  color: #888;
+  font-size: 0.9rem;
+  background-color: var(--color-fondo);
+  z-index: 100;
+}
+/* --- 7. Responsividad (Móvil) --- */
+@media (max-width: 768px) {
+  .certificaciones-grid {
+    grid-template-columns: 1fr; /* Una columna en móvil */
+  }
+
+  h1 {
+    font-size: 2.2rem;
+  }
+}

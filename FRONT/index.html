@@ -1,57 +1,270 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <title>Plataforma de Certificación</title>
-  <link rel="stylesheet" href="CSS/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pamilon Tech Certifications</title>
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
 
-  <main>
-    <h1>Plataforma de Certificaciones Pamilón</h1>
-    <p class="autor">Valida tus conocimientos con nosotros</p>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="logo-area">
+      <img src="imagenes/LOGOPAMILONCERTIFICATIONS.png" alt="Logo Pamilon" class="logo">
+      <div>
+        <h1>Pamilon Tech Certifications</h1>
+        <p class="slogan">“Certifica tu talento, impulsa tu futuro”</p>
+      </div>
+    </div>
+    <nav class="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#certificaciones">Certificaciones</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="usuario-header">
+      <span id="usuarioActivo"></span>
+      <button id="logoutBtn" style="display:none;">Cerrar sesión</button>
+    </div>
+  </header>
 
-    <section id="certificacionesGrid" class="certificaciones-grid">
-      
-      <article class="cert-card">
-        <h3>Certified Java Developer</h3>
-        <p>Valida tus habilidades fundamentales y avanzadas en el lenguaje Java y la plataforma JVM.</p>
-        <button id="btnIniciarJava">Obtener Certificación</button>
-      </article>
-
-      <article class="cert-card">
-        <h3>Certified Python Developer</h3>
-        <p>Demuestra tu maestría en Python, desde scripting básico hasta análisis de datos y desarrollo web.</p>
-        <button class="btn-disabled" disabled>Próximamente</button>
-      </article>
-
-      <article class="cert-card">
-        <h3>Certified C# Developer</h3>
-        <p>Conviértete en un experto certificado en el ecosistema .NET y el desarrollo de aplicaciones con C#.</p>
-        <button class="btn-disabled" disabled>Próximamente</button>
-      </article>
-
-      <article class="cert-card">
-        <h3>Certified Web Foundations</h3>
-        <p>Certifica tu conocimiento en las tecnologías base de la web: HTML, CSS y JavaScript ES6+.</p>
-        <button class="btn-disabled" disabled>Próximamente</button>
-      </article>
-
+  <!-- ===== CONTENIDO PRINCIPAL ===== -->
+  <main id="inicio">
+    <section class="login">
+      <form id="formLogin">
+        <h3>Iniciar Sesión</h3>
+        <input type="text" id="usuario" placeholder="Usuario" required>
+        <input type="password" id="contrasena" placeholder="Contraseña" required>
+        <button type="submit">Ingresar</button>
+      </form>
+      <button id="pagarBtn" style="display:none;">Realizar Pago</button>
     </section>
 
-    <form id="quizForm" style="display:none;">
-      <div id="listaPreguntas"></div>
-      <button type="submit">Enviar respuestas</button>
-    </form>
+    <!-- ===== CERTIFICACIONES ===== -->
+    <section id="certificaciones" class="certificaciones">
+      <h2>Certificaciones Disponibles</h2>
 
-    <div id="resultado"></div>
+      <!-- JAVA -->
+      <div class="card">
+        <h3>Certified Java Developer</h3>
+        <p><strong>Descripción:</strong> Certifica tus conocimientos en Java, Programación Orientada a Objetos, estructuras de datos y buenas prácticas de desarrollo.</p>
+        <p><strong>Ventajas:</strong> Reconocimiento profesional, mejora de oportunidades laborales y preparación para roles de desarrollo backend y empresarial.</p>
+        <p><strong>Puntuación mínima:</strong> 80 puntos sobre 100</p>
+        <p><strong>Tiempo límite del examen:</strong> 45 minutos</p>
+        <p><strong>Costo:</strong> $350 MXN</p>
+        <a href="examen.html" class="btn-certificacion">Obtener Certificación</a>
+      </div>
 
+      <!-- PYTHON -->
+      <div class="card">
+        <h3>Certified Python Developer</h3>
+        <p><strong>Descripción:</strong> Domina Python para el análisis de datos, automatización de tareas y desarrollo web con frameworks modernos.</p>
+        <p><strong>Ventajas:</strong> Aumenta tu valor profesional en áreas de inteligencia artificial, machine learning y automatización.</p>
+        <p><strong>Puntuación mínima:</strong> 75 puntos sobre 100</p>
+        <p><strong>Tiempo límite del examen:</strong> 40 minutos</p>
+        <p><strong>Costo:</strong> $300 MXN</p>
+        <button class="btn-proximamente" disabled>Próximamente</button>
+      </div>
+
+      <!-- C# -->
+      <div class="card">
+        <h3>Certified C# Developer</h3>
+        <p><strong>Descripción:</strong> Conviértete en un experto certificado en el ecosistema .NET y el desarrollo de aplicaciones con C# y Visual Studio.</p>
+        <p><strong>Ventajas:</strong> Amplía tus oportunidades en desarrollo de software empresarial y aplicaciones de escritorio o web.</p>
+        <p><strong>Puntuación mínima:</strong> 85 puntos sobre 100</p>
+        <p><strong>Tiempo límite del examen:</strong> 50 minutos</p>
+        <p><strong>Costo:</strong> $400 MXN</p>
+        <button class="btn-proximamente" disabled>Próximamente</button>
+      </div>
+
+      <!-- WEB FOUNDATIONS -->
+      <div class="card">
+        <h3>Certified Web Foundations</h3>
+        <p><strong>Descripción:</strong> Certifica tu conocimiento en las tecnologías base de la web: HTML5, CSS3 y JavaScript ES6+.</p>
+        <p><strong>Ventajas:</strong> Fortalece tu perfil como desarrollador frontend y adquiere bases sólidas para avanzar en frameworks modernos.</p>
+        <p><strong>Puntuación mínima:</strong> 70 puntos sobre 100</p>
+        <p><strong>Tiempo límite del examen:</strong> 35 minutos</p>
+        <p><strong>Costo:</strong> $280 MXN</p>
+        <button class="btn-proximamente" disabled>Próximamente</button>
+      </div>
+    </section>
+
+    <!-- ===== NOSOTROS ===== -->
+    <section id="nosotros" class="info-section">
+      <h2>Sobre Nosotros</h2>
+      <p>
+        En <strong>Pamilon Tech Certifications</strong> somos una empresa dedicada a ofrecer <strong>certificaciones tecnológicas profesionales</strong> 
+        en las principales áreas del desarrollo de software. Nuestro objetivo es brindar a los estudiantes y desarrolladores 
+        la oportunidad de validar sus conocimientos y mejorar sus oportunidades en el ámbito laboral tecnológico.
+      </p>
+      <p>
+        Fundada por un grupo de apasionados por la tecnología y la enseñanza, 
+        Pamilon combina experiencia académica y práctica para crear certificaciones de alta calidad,
+        accesibles y actualizadas con las tendencias del mercado.
+      </p>
+
+      <h3>Nuestros Instructores</h3>
+      <div class="equipo">
+        <div class="miembro">
+          <img src="imagenes/osvaldo.jpg" alt="Instructor 1">
+          <h4>Osvaldo Yair Serna Salazar</h4>
+          <p>Especialista en desarrollo backend con Java y C#, apasionado por la programación estructurada y la educación tecnológica.</p>
+        </div>
+        <div class="miembro">
+          <img src="imagenes/pamila.jpg" alt="Instructor 2">
+          <h4>Bryan Alejandro Pamila Torres</h4>
+          <p>Desarrolladora frontend y docente, experta en diseño web, HTML5, CSS3 y frameworks modernos.</p>
+        </div>
+        <div class="miembro">
+          <img src="imagenes/obed.jpg" alt="Instructor 3">
+          <h4>Obed Alejandro Loera Quiroz</h4>
+          <p>Instructor certificado en Python y analítica de datos, con experiencia en automatización e inteligencia artificial.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACTO ===== -->
+    <section id="contacto" class="info-section">
+      <h2>Contacto</h2>
+      <p>📍 Dirección: Calle Innovación #123, Ciudad Tecnológica</p>
+      <p>📧 Email: contacto@pamilontech.com</p>
+      <p>📞 Teléfono: +52 55 1234 5678</p>
+      <p>🌐 Síguenos en <a href="https://www.instagram.com/certificadospamilon/" target="_blank">INSTAGRAM</a></p>
+    </section>
   </main>
+
   <footer>
-      <p>© 2025 Plataforma de Certificaciones Tech. Todos los derechos reservados.</p>
-      <p>Examen 2do Parcial de programación de sistemas web</p>
-      
-    </footer>
-  <script src="app.js"></script>
+    <p>© 2025 Pamilon Tech Certifications. Todos los derechos reservados.</p>
+    <p>Examen 2do Parcial - Programación de Sistemas Web</p>
+  </footer>
+
+  <!-- ===== LÓGICA ===== -->
+  <script>
+    const usuarios = [
+      { usuario: "osvaldo", password: "1234", pagado: false, examenAplicado: false },
+      { usuario: "alumno1", password: "pass1", pagado: false, examenAplicado: false },
+      { usuario: "alumno2", password: "pass2", pagado: false, examenAplicado: false },
+      { usuario: "alumno3", password: "pass3", pagado: false, examenAplicado: false },
+      { usuario: "alumno4", password: "pass4", pagado: false, examenAplicado: false },
+      { usuario: "admin", password: "admin", pagado: true, examenAplicado: false }
+    ];
+
+    let usuarioActual = JSON.parse(localStorage.getItem("usuarioActual")) || null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const headerUsuario = document.getElementById("usuarioActivo");
+      const loginForm = document.getElementById("formLogin");
+      const btnLogout = document.getElementById("logoutBtn");
+      const btnPagar = document.getElementById("pagarBtn");
+
+      function actualizarHeader() {
+        if (usuarioActual) {
+          headerUsuario.textContent = "Usuario: " + usuarioActual.usuario;
+          headerUsuario.style.display = "inline";
+          btnLogout.style.display = "inline";
+          loginForm.style.display = "none";
+          btnPagar.style.display = "inline";
+        } else {
+          headerUsuario.textContent = "";
+          btnLogout.style.display = "none";
+          loginForm.style.display = "block";
+          btnPagar.style.display = "none";
+        }
+      }
+
+      actualizarHeader();
+
+      // LOGIN
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const user = document.getElementById("usuario").value.trim();
+        const pass = document.getElementById("contrasena").value.trim();
+        const encontrado = usuarios.find(u => u.usuario === user && u.password === pass);
+        if (encontrado) {
+          usuarioActual = encontrado;
+          localStorage.setItem("usuarioActual", JSON.stringify(usuarioActual));
+          Swal.fire("✅ Éxito", "Inicio de sesión exitoso.", "success");
+          actualizarHeader();
+        } else {
+          Swal.fire("❌ Error", "Usuario o contraseña incorrectos.", "error");
+        }
+      });
+
+      // LOGOUT
+      btnLogout.addEventListener("click", () => {
+        localStorage.removeItem("usuarioActual");
+        usuarioActual = null;
+        Swal.fire("👋 Sesión cerrada", "Tu sesión ha sido cerrada correctamente.", "info");
+        actualizarHeader();
+      });
+
+      // PAGO
+      btnPagar.addEventListener("click", () => {
+        if (!usuarioActual) {
+          Swal.fire("⚠️ Atención", "Debes iniciar sesión primero.", "warning");
+          return;
+        }
+        usuarioActual.pagado = true;
+        localStorage.setItem("usuarioActual", JSON.stringify(usuarioActual));
+        Swal.fire("💳 Pago realizado", "Ya puedes aplicar el examen.", "success");
+      });
+
+      // VALIDAR JAVA EXAMEN
+      const javaBtn = document.querySelector('.btn-certificacion[href="examen.html"]');
+      if (javaBtn) {
+        javaBtn.addEventListener("click", (e) => {
+          if (!usuarioActual) {
+            e.preventDefault();
+            Swal.fire("⚠️ Atención", "Debes iniciar sesión primero.", "warning");
+            return;
+          }
+          if (!usuarioActual.pagado) {
+            e.preventDefault();
+            Swal.fire("💳 Pago pendiente", "Debes pagar antes de aplicar el examen.", "error");
+            return;
+          }
+          if (usuarioActual.examenAplicado) {
+            e.preventDefault();
+            Swal.fire("⛔ No permitido", "Ya aplicaste el examen. Solo puedes hacerlo una vez.", "error");
+            return;
+          }
+
+          usuarioActual.examenAplicado = true;
+          localStorage.setItem("usuarioActual", JSON.stringify(usuarioActual));
+          Swal.fire("🎓 Examen iniciado", "¡Buena suerte!", "success");
+        });
+      }
+    });
+  </script>
+
+  <!-- ===== ESTILOS ===== -->
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; margin: 0; background-color: #f4f6f8; color: #333; }
+    header { background-color: #003366; color: white; display: flex; justify-content: space-between; align-items: center; padding: 10px 25px; flex-wrap: wrap; }
+    .logo-area { display: flex; align-items: center; gap: 10px; }
+    .logo { width: 50px; height: 50px; border-radius: 8px; }
+    .slogan { font-size: 12px; margin: 0; color: #cdd7f3; }
+    .menu a { color: white; text-decoration: none; margin: 0 10px; font-weight: bold; }
+    .menu a:hover { text-decoration: underline; }
+    .usuario-header { display: flex; align-items: center; gap: 10px; }
+    .usuario-header button { background-color: #0d6efd; border: none; padding: 6px 12px; border-radius: 6px; color: white; cursor: pointer; }
+    .usuario-header button:hover { background-color: #084298; }
+    .login { background-color: #e9ecef; padding: 20px; margin: 20px auto; border-radius: 8px; max-width: 300px; }
+    .login input { display: block; width: 100%; margin-bottom: 10px; padding: 8px; border-radius: 6px; border: 1px solid #ccc; }
+    .certificaciones { text-align: center; margin: 40px 0; }
+    .card { display: inline-block; background-color: white; border-radius: 10px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1); width: 280px; margin: 15px; padding: 20px; vertical-align: top; text-align: left; }
+    .card h3 { text-align: center; color: #003366; }
+    .btn-certificacion { background-color: #0d6efd; color: white; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: bold; display: block; text-align: center; margin-top: 10px; }
+    .btn-certificacion:hover { background-color: #084298; }
+    .info-section { background-color: #fff; border-radius: 10px; padding: 20px; margin: 30px auto; max-width: 900px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+    .equipo { display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; margin-top: 20px; }
+    .miembro { background-color: #f8f9fa; border-radius: 10px; padding: 15px; width: 250px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .miembro img { width: 80px; height: 80px; border-radius: 50%; margin-bottom: 10px; }
+    .miembro h4 { margin: 5px 0; color: #003366; }
+    footer { background-color: #f8f9fa; text-align: center; padding: 15px 0; font-size: 14px; color: #555; border-top: 1px solid #ddd; }
+  </style>
 </body>
 </html>

@@ -77,3 +77,18 @@ quizForm.addEventListener("submit", async e => {
   certificacionesGrid.style.display = "grid"; // Muestra las tarjetas de nuevo
   // (El estilo 'grid' es por el que le dimos en CSS, 'block' también funcionaría)
 });
+
+// Verificar si el usuario pagó antes de aplicar el examen
+document.addEventListener('DOMContentLoaded', () => {
+    const usuario = JSON.parse(localStorage.getItem('usuarioActual'));
+    const aplicarBtn = document.getElementById('aplicarExamenBtn');
+
+    if (aplicarBtn) {
+        aplicarBtn.addEventListener('click', (e) => {
+            if (!usuario || !usuario.pagado) {
+                e.preventDefault();
+                alert('Debes pagar el examen antes de poder aplicarlo.');
+            }
+        });
+    }
+});

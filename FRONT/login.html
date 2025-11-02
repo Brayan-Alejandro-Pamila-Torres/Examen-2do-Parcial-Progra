@@ -28,3 +28,21 @@
   <script src="app.js"></script>
 </body>
 </html>
+
+
+<!-- Botón para pagar el examen -->
+<button id="pagarBtn" style="margin-top: 15px; padding: 8px 12px;">Pagar examen</button>
+
+<script>
+// Al hacer clic en pagar, se marca como pagado en localStorage
+document.getElementById('pagarBtn').addEventListener('click', () => {
+    const usuario = JSON.parse(localStorage.getItem('usuarioActual'));
+    if (usuario) {
+        usuario.pagado = true;
+        localStorage.setItem('usuarioActual', JSON.stringify(usuario));
+        alert('Pago realizado correctamente. Ahora puedes aplicar el examen.');
+    } else {
+        alert('Debes iniciar sesión antes de pagar el examen.');
+    }
+});
+</script>

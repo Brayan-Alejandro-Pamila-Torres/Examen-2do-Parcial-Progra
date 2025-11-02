@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Examen - Certified Java Developer</title>
+  <link rel="stylesheet" href="CSS/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Examen: Certified Java Developer</h1>
+    <nav><a href="index.html">Volver a Certificaciones</a></nav>
+  </header>
+
+  <main class="container">
+    <section id="certificacionesGrid" style="display:block; margin-top:20px;">
+      <p>Presiona el botón para cargar las preguntas del examen.</p>
+      <button id="btnIniciarJava" class="btn-primary">Iniciar Examen</button>
+    </section>
+
+    <section id="quizSection" style="display:none; margin-top:30px;">
+      <form id="quizForm">
+        <div id="listaPreguntas"></div>
+        <button type="submit" id="aplicarExamenBtn">Enviar respuestas</button>
+      </form>
+      <div id="resultado" style="margin-top:20px;"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    // small script to toggle sections when app.js triggers loading
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('btnIniciarJava');
+      const grid = document.getElementById('certificacionesGrid');
+      const quizSec = document.getElementById('quizSection');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          // show quiz area and hide grid (app.js may also do this)
+          grid.style.display = 'none';
+          quizSec.style.display = 'block';
+        });
+      }
+    });
+  </script>
+</body>
+</html>
